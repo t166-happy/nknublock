@@ -1,0 +1,713 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>NKNU FabLab 4060 Simulator</title>
+    <link type="text/css" href="NKNU4060.css" rel="stylesheet" />
+    <link type="text/css" href="css/4060/mb.css" rel="stylesheet" />
+    <link type="text/css" href="css/4060/HCSR04.css" rel="stylesheet" />
+    <link type="text/css" href="css/4060/SG90.css" rel="stylesheet" />
+    <link type="text/css" href="css/4060/LED.css" rel="stylesheet" />
+    <link type="text/css" href="css/4060/JoyStick.css" rel="stylesheet" />
+    <link type="text/css" href="css/4060/N20.css" rel="stylesheet" />
+    <link type="text/css" href="css/4060/Buzzer.css" rel="stylesheet" />
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-ui.min.js"></script>
+    <script src="js/ws.js"></script>
+    <script src="js/Device4060.js"></script>
+    <script>
+	var PowerOn=false;
+	var LastRequestTime= new Date().getTime()-300;
+	var m=new NKNUDevice();
+	var AudioObj=null ;
+	var AudioConfig =null ;
+	
+	var onMsg=function(e){
+		LastRequestTime= new Date().getTime();
+		//$('#Rx').css('background-color','gray');
+		var Data=e.data;
+		
+		if(Data.startsWith('S 16'))
+		{
+			m.SetN20('N20_Outer_1','N20_Inner_1',0);
+			m.StopBeep();
+			m.SetR('RGB_Core',0);
+			m.SetG('RGB_Core',0);
+			m.SetB('RGB_Core',0);
+		}
+		else if(Data.startsWith('Blink'))//S 21 6 90
+		{
+			return;
+		}
+		//131 500
+		else if(Data.startsWith('S 31 8 '))//fre ms
+		{
+			$( ".Module_Buzzer_Outer" ).effect( "shake", {distance:1}, 30);
+			$( ".Module_Buzzer_Inner" ).effect( "shake", {distance:1}, 30);
+			Data=Data.split(' ');
+			m.Beep(10,Data[3],Data[4]);
+		}
+		else if(Data.startsWith('S 47 8 '))//fre ms
+		{
+			Data=Data.split(' ');
+			m.Beep(10,Data[3],0);
+		}
+		else if(Data.startsWith('S 50 8'))//fre ms
+		{
+			m.StopBeep();
+		}
+		else if(Data.startsWith('S 21 6 '))//S 21 6 90
+		{
+			Data=Data.replace("S 21 6 ","");
+			m.SetSG90('SG90_1',parseInt(Data));
+		}
+		else  if(Data.startsWith('S 22 1 '))//S 21 6 90
+		{
+			Data=Data.replace("S 22 1 ","");
+			m.SetN20('N20_Outer_1','N20_Inner_1',parseInt(Data));
+		}
+		else  if(Data.startsWith('S 90 2 3'))//S 21 6 90
+		{
+			Data=Data.replace("S 90 2 3","");
+			m.SetN20('N20_Outer_1','N20_Inner_1',parseInt(Data));
+		}
+		else if(Data.startsWith('S 44 12 18 19 ')){
+			m.LEDMatrixInit=true;
+			Data=Data.replace("S 44 12 18 19 ","");
+			
+			IDs=Data.split(" ")[0];
+			if(IDs!=0)
+				return;
+			Data=Data.split(" ")[2];
+			for(var i=0;i<8;i++){
+				var res=Data.substring(i*2, i*2+2);
+				var Line =parseInt("0x"+res, 16);
+				for(var k=0;k<8;k++){
+				
+				
+					if((Line & Math.pow(2, k))>0){
+						m.Set8x8LED('LED_8x8',8-(k),i+1,1);
+					}
+					else{
+						m.Set8x8LED('LED_8x8',8-(k),i+1,0);
+					}
+				}
+			}
+		}
+		else if(Data.startsWith('S 51 ')){//0 255
+			Data=Data.replace("S 51 ","");
+			var Param=Data.split(' ');
+			if((""+Param[2])!="0")
+				return;
+			var ColID=parseInt(Param[0])+1;
+			var Value=parseInt(Param[1]);
+			for(var i=0;i<8;i++){
+				if((Value & Math.pow(2, i))>0){
+				
+					m.Set8x8LED('LED_8x8',ColID,8-i,1);
+				}
+				else{
+				
+					m.Set8x8LED('LED_8x8',ColID,8-i,0);
+				}
+			}
+		}
+		else if(Data.startsWith('S 52 ')){//0 255
+			Data=Data.replace("S 52 ","");
+			var Param=Data.split(' ');
+			if((""+Param[2])!="0")
+				return;
+			var RowID=parseInt(Param[0])+1;
+			var Value=parseInt(Param[1]);
+			for(var i=0;i<8;i++){
+				if((Value & Math.pow(2, i))>0){
+				
+					m.Set8x8LED('LED_8x8',8-i,RowID,1);
+				}
+				else{
+				
+					m.Set8x8LED('LED_8x8',8-i,RowID,0);
+				}
+			}
+		}
+		else if(Data.startsWith('S 53 ')){//0 255
+			Data=Data.replace("S 53 ","");
+			var Param=Data.split(' ');
+			if((""+Param[3])!="0")
+				return;
+			var ColID=parseInt(Param[0])+1;
+			var RowID=parseInt(Param[1])+1;
+			var Value=parseInt(Param[2]);
+			
+			if(Value >0){
+			
+				m.Set8x8LED('LED_8x8',ColID,RowID,1);
+			}
+			else{
+			
+				m.Set8x8LED('LED_8x8',ColID,RowID,0);
+			}
+		}
+		else if(Data.startsWith('S 13 '))//S 13 3 0
+		{
+			Data=Data.replace("S 13 ","");
+			var Param=Data.split(' ');
+			var Pin=Param[0];
+			var pwm=Param[1];
+			
+			if(pwm>255 || pwm<0)
+				return;
+			if(Pin==9)
+				m.SetR('RGB_Core',pwm);
+			if(Pin==10)
+				m.SetG('RGB_Core',pwm);
+			if(Pin==11)
+				m.SetB('RGB_Core',pwm);
+			if(Pin==3)
+				m.SetPinPWM(Pin,pwm);
+			
+		}
+		else if(Data.startsWith('S 11 '))//S 13 3 0
+		{
+			Data=Data.replace("S 11 ","");
+			var Param=Data.split(' ');
+			var Pin=Param[0];
+			var HL=Param[1];
+			if(HL>1 || HL<0)
+				return;
+			if(Pin==13 ||Pin==2||Pin==3 )
+				m.SetPinDigital(Pin,HL);
+				
+			if(Pin==9)
+				m.SetR('RGB_Core',HL==1?255:0);
+			if(Pin==10)
+				m.SetG('RGB_Core',HL==1?255:0);
+			if(Pin==11)
+				m.SetB('RGB_Core',HL==1?255:0);
+			
+		}
+		else if(Data.startsWith('S 23 '))//S 13 3 0
+		{
+			Data=Data.replace("S 23 ","");
+			var Param=Data.split(' ');
+			var ID1=Param[0];
+			var ID2=Param[1];
+			var Speed1=Param[2];
+			var Speed2=Param[3];
+			
+			m.SetN20('N20_Outer_1','N20_Inner_1',Speed1);
+			
+		}
+		
+		
+	}
+	var Reset=function(m,IsPowerOFF){
+		m.StopBeep();
+		m.SetN20('N20_Outer_1','N20_Inner_1',0);	
+		m.SetR('RGB_Core',0);
+		m.SetG('RGB_Core',0);
+		m.SetB('RGB_Core',0);
+		for(var i=0;i<8;i++)
+			for(var k=0;k<8;k++)
+				m.Set8x8LED('LED_8x8',8-(k),i+1,0);
+		PowerOn=false;
+		$('.PowerCableLable').html('按左鍵</br>連接USB');
+		m.USBConnect('PowerCable','PWR',false);
+	}
+	var onConnected=function(e){
+		Send('BoardType 2');
+		Send('JoySticker 512,512,0');
+		Send('HCSR04 100');
+	}
+	var onClosed=function(e){
+		Reset(m);
+		$('.PowerCableLable').html('按左鍵</br>連接USB');
+		m.USBConnect('PowerCable','PWR',false);
+		m.StopBeep();
+		PowerOn=false;
+	}
+	var onErr=function(e){
+		Reset(m);
+		$('.PowerCableLable').html('按左鍵</br>連接USB');
+		m.USBConnect('PowerCable','PWR',false);
+		m.StopBeep();
+		PowerOn=false;
+	}
+	function LED_Check(){
+		if((new Date().getTime())-LastRequestTime>300){
+			$('#Rx').css('animation-play-state','paused');
+			setTimeout(function(){
+				$('#Tx').css('animation-play-state','paused');
+				$('#Tx').hide();
+			},20);
+			$('#Rx').hide();
+		}
+		else{
+			$('#Rx').css('animation-play-state','running');
+			
+			setTimeout(function(){
+				$('#Tx').css('animation-play-state','running');
+				$('#Tx').show();
+			},20);
+			
+			$('#Rx').show();
+		}
+	}
+	$(document).ready(function(){
+	
+		
+		setInterval(LED_Check,50);
+		m.InitHCSR04('SR04Label','Obstacle','XRange','YRange');
+		m.InitJoyStick('JoyStickBox','JoyStick');
+		m.SetSG90('SG90_1',90);
+		m.SetRGB('RGB_Core',255,255,255);
+		m.SetRGB('RGB_Core',0,0,0);
+		var Debug=false;
+			if(Debug){
+			
+			setInterval(function(){
+				m.SetSG90('SG90_1', Math.floor(Math.random() * 179)+1 );
+				m.SetRGB('RGB_Core',Math.floor(Math.random() * 256),Math.floor(Math.random() * 256),Math.floor(Math.random() * 256));
+			},1000);
+			setInterval(function(){
+				m.Set8x8LED('LED_8x8',Math.floor(Math.random() * 8)+1,Math.floor(Math.random() * 8)+1,Math.floor(Math.random() * 2));
+				
+			},50);
+			setInterval(function(){
+				m.BlinkRx('Rx');
+				m.BlinkRx('Tx');
+			},100);
+		}
+		
+		
+		$('#PowerCable').click(function(){
+		
+			if(PowerOn){
+				Reset(m);
+				PowerOn=false;
+				m.StopBeep();
+				$('.PowerCableLable').html('按左鍵</br>連接USB');
+				m.USBConnect('PowerCable','PWR',false);
+				Close();
+			}
+			else{
+				m.ActivateAudio();
+				//m.Beep(20,440,550);
+				PowerOn=true;
+				$('.PowerCableLable').html('按左鍵</br>斷開USB');
+				m.USBConnect('PowerCable','PWR',true);
+				m.StopBeep();
+				BindWebSocket(onConnected,onMsg,onClosed,onErr);
+				
+				
+				
+			}
+			//PWR
+		});
+		
+		$('#BVersion').change(function() {
+			var v=$('#BVersion').val();
+			if(v=='4060公版教具')
+				window.location.replace("NKNU4060.html");
+			if(v=='5012智慧數控教具平台')
+				window.location.replace("NKNU5012.html");
+			if(v=='5016A智慧數控教具平台')
+				window.location.replace("NKNU5016A.html");
+			if(v=='5016B智慧數控教具平台')
+				window.location.replace("NKNU5016B.html");
+		});
+		
+	})
+    </script>
+</head>
+<body>
+    <div style="width:100%;height:auto;user-select: none; " id="ChartsPool">
+		<div class="DebugTools">
+			選擇教具 : <select  id="BVersion" style="width:200px;">
+				<option>4060公版教具</option>
+				<option>5012智慧數控教具平台</option>
+				<option>5016A智慧數控教具平台</option>
+				<option>5016B智慧數控教具平台</option>
+			</select>
+			<button id="ForceRefresh" onClick="window.location.reload();">Refresh Page</button>
+		</div>
+		<div class="MainBox" >
+			<div class="InfoOverlay">
+				<div class="Info Num7">7</div>
+				<div class="Info Servo">伺服馬達 D6</div>
+				<div class="Info Num6">6</div>
+				<div class="Info US">超音波<br/>A2(Trig)<br/>A3(Echo)<br/></div>
+				
+				<div class="Info Num1">1</div>
+				<div class="Info Arduino">Arduino</div>
+				<div class="Info MB">電控板</div>
+				
+				
+				<div class="Info Num8">8</div>
+				<div class="Info N20Driver">驅動板<br/> D2,D3</div>
+				<div class="Info N20">減速馬達</div>
+				
+				
+				
+				<div class="Info Num2">2</div>
+				<div class="Info Buzzer">蜂鳴器 D8</div>
+				
+				
+				<div class="Info Num4">4</div>
+				<div class="Info LED">8x8<br/>點矩陣</div>
+				
+				<div class="Info Num3">3</div>
+				<div class="Info RGB">LED</div>
+				
+				
+				<div class="Info Num5">5</div>
+				<div class="Info Sticker">搖桿</div>
+				
+				<div class="Info B_Title">FabLab-NKNU 高師大自造者基地</div>
+			</div>
+			<div class="Devices">
+		
+				<div class="Module_Buzzer_Box">
+					<div class="Module_Buzzer_MB">
+						<div class="Module_Buzzer_Outer"></div>
+						<div class="Module_Buzzer_Inner"></div>
+						<div class="Module_Buzzer_Label">低電平觸發</div>
+					</div>
+				</div>
+				
+				<div class="Module_JoyStick_Box">
+					<div class="Module_JoyStick_LabelY">y</div>
+					<div class="Module_JoyStickX"></div>
+					<div class="Module_JoyStickY"></div>
+					<div class="Module_JoyStickX_Point"></div>
+					<div class="Module_JoyStickY_Point"></div>
+					<div id="JoyStick" class="Module_JoyStickY_Inner">
+					</div>
+					<div id="JoyStickBox" class="Module_JoyStickY_Outer">
+					<div id="JoyStickBox" class="Module_JoyStickY_Outer_DisplayLayer"></div>
+					</div>
+					
+
+					<div class="Module_JoyStickX_512"></div>
+					<div class="Module_JoyStickY_512"></div>
+					<div class="Module_JoyStickX_1024"></div>
+					<div class="Module_JoyStickY_1024"></div>
+					<div class="Module_JoyStickX_512_Label">512</div>
+					<div class="Module_JoyStickY_512_Label">512</div>
+					<div class="Module_JoyStickX_1024_Label">1023</div>
+					<div class="Module_JoyStickY_1024_Label">1023</div>
+					<div class="Module_JoyStick_LabelX">x</div>
+					<div class="Module_JoyStick_Label0">0</div>
+					<div class="Module_JoyStick_Note">
+					D7 按鈕 A0(X軸) A1(Y軸)
+					</br>
+					(左鍵搖桿，右鍵按鈕)
+					</div>
+				</div>	
+				<div class="Module_RGB">
+					<div class="Module_RGB_Core_Out">
+						<div class="Module_RGB_Core_Out_Isolate">
+							<div id="RGB_Core_R" class="Module_RGB_Core_R"></div>
+							<div id="RGB_Core_G" class="Module_RGB_Core_G"></div>
+							<div id="RGB_Core_B" class="Module_RGB_Core_B"></div>
+						</div>
+					</div>
+					<div class="Module_RGB_Label">
+					D9&nbsp&nbsp&nbsp(R)<br/>
+					D10 (G)<br/>
+					D11 (B)<br/>
+				</div>
+			
+			</div>
+				
+					
+			
+				<div class="Module_8x8_Box">
+					<div class="Module_8x8_Label">A4, A5, D12</div>
+					<div id="LED_8x8" class="Module_8x8">
+				
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						
+						
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						
+						
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						
+						
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						
+						
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						
+						
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						
+						
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						
+						
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+						<div class="Module_LED_Node_G"></div>
+					</div>
+				</div>
+				
+				<div id="N20_Outer_1" class="Module_N20_O">
+					<div id="N20_Inner_1" class="Module_N20_I">
+						<div class="Module_N20_Dir">→</div>
+					</div>
+				</div>
+				<div class="Module_SG90_Box">
+					<div  id="SG90_1" class="Module_SG90"></div>
+					<div class="Module_SG90_Axis"></div>
+					<div class="Module_SG90_180">0°</div>
+					<div class="Module_SG90_0">180°</div>
+				</div>			
+				<div class="Module_SR04_Box">
+					<div class="Module_SR04">
+						<div class="SR04_Label">HC-SR04</div>
+						<div class="Module_SR04_Out"></div>
+						<div class="Module_SR04_In"></div>
+						<div class="Module_SR04_Out_WiFi"></div>
+						<div class="Module_SR04_In_WiFi"></div>
+					</div>
+					<div class="Module_Obstacle_Box">
+						<div id="Obstacle" class="Module_Obstacle">
+							障<br/>礙<br/>物
+						</div>
+					</div>
+					
+					<div class="Module_Distance_X">
+						<span id="SR04Label">100</span>&nbspcm 
+					</div>
+					<input id="XRange" step="1" style="width:120px;direction: rtl;position:absolute;left :46px; top:84px" type="range" min="1" max="200" value="100"  id="myRange">
+					<div class="Module_Distance_Y">
+						 <input  id="YRange" step="1" style="width:70px;" type="range" min="1" max="200" value="100"  id="myRange">
+					</div>
+				</div>
+				<div class="Device_MB">
+					<div class="tld dot"></div>
+					<div class="trd dot"></div>
+					<div class="bld dot"></div>
+					<div class="brd dot"></div>
+					<div class="Power"></div>
+					<div class="Nano">
+						<div class="NanoRx">Rx</div>
+						<div class="NanoTx">Tx</div>
+						<div id="" class="NanoRx_LED_Back"></div>
+						<div id="" class="NanoTx_LED_Back"></div>
+						<div id="Rx" class="NanoRx_LED"></div>
+						<div id="Tx" class="NanoTx_LED"></div>
+						
+						
+						<div class="NanoPWR">POW</div>
+						<div class="NanoD13">D13</div>
+						<div class="NanoPWR_LED_Back"></div>
+						<div class="NanoD13_LED_Back"></div>
+						<div id="PWR" class="NanoPWR_LED"></div>
+						<div id="D13" class="NanoD13_LED"></div>
+						
+						
+						<div class="NanoUSB"></div>
+						<div class="ATMEL">
+							<div class="NanoText">Atmel</div>
+						</div>
+						<div class="SPI_PIN">
+							
+								<div class="PinG"></div>
+								<div class="PinG"></div>
+								<div class="PinG"></div>
+								<div class="PinG"></div>
+								<div class="PinG"></div>
+								<div class="PinG"></div>
+						</div>
+						<div class="NanoLabel">NANO</div>
+					</div>
+					
+					
+					<div class="TopPin">
+				
+					<div class="TopPin_Line">
+					
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+					</div>
+					<div class="TopPin_Line">
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+					</div>
+					<div class="TopPin_Line">
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+					</div>
+				</div>
+				
+				
+					<div class="BottomPin">
+				
+					
+					
+					<div class="TopPin_Line">
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+						<div class="PinS"></div>
+					</div>
+					<div class="TopPin_Line">
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+						<div class="PinP"></div>
+					</div>
+					<div class="TopPin_Line">
+					
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+						<div class="PinG"></div>
+					</div>
+				</div>
+				
+					<div class="I2CPin">
+				
+					
+					
+					<div class="TopPin_Line">
+						<div class="PinS1"></div>
+						<div class="PinS"></div>
+						<div class="PinP"></div>
+						<div class="PinG"></div>
+					</div>
+					<div class="TopPin_Line">
+						<div class="PinS1"></div>
+						<div class="PinS"></div>
+						<div class="PinP"></div>
+						<div class="PinG"></div>
+					</div>
+					<div class="TopPin_Line">
+					
+						<div class="PinS1"></div>
+						<div class="PinS"></div>
+						<div class="PinP"></div>
+						<div class="PinG"></div>
+					</div>
+					
+					</div>
+					<div id="PowerCable" class="PowerCableBox">
+					
+						<div class="PowerCable"></div>
+						<div class="PowerCableConnector"></div>
+						<div class="PowerCableHead">
+							<div class="USBIcon"></div>
+						</div>
+					</div>
+					
+						<div class="PowerCableLable">
+							按左鍵</br>連接USB
+						</div>
+				</div>
+			</div>
+		</div>
+		
+		
+		<div style="width:100%;height:1px;clear:both"></div>
+	</div>
+</body>
+</html>

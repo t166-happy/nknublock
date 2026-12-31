@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>NKNU Fablab Nano Compiler v1</title>
+    <link type="text/css" href="NKNUCompiler.css" rel="stylesheet" />
+    <script src="js/jquery.min.js"></script>
+    <script src="js/chartsLib.js"></script>
+    <script>
+	
+	var guid="";
+	/*
+	//basic
+                p.PinDEF = true;
+                p.ResetPin = true;
+                p.DigitalPin = true;
+                p.SetPWMPin = true;
+                p.AnalogPin = true;
+                p.EEPROM = true;
+                p.GetVersion = true;
+
+                //4060
+                p.RunServo = false;
+                p.RunDCMotor = false;
+                p.LCDPrint = false;
+                p.SetBuzzer = false;
+                p.SetWS2812 = false;
+                p.Set8x8LCD = false;
+                p.OLEDPrint = false;
+                p.SetTM1637 = false;
+                p.ReadUltrasonicValue = false;
+                p.ReadDHTValue = false;
+                p.ReadLightLumens = false;
+                //optional
+                p.ReadPM25DensityType1 = false;
+                p.ReadInfraredInformation = false;
+                p.ReadMPU9255 = false;
+                p.ReadBMP180 = false;
+                p.ReadWaterTemperature = false;
+	*/
+
+        function getDateString(d) {
+            var year = d.getFullYear();
+            var month = pad(d.getMonth() + 1);
+            var day = pad(d.getDate());
+            var hour = pad(d.getHours());
+            var min = pad(d.getMinutes());
+            var sec = pad(d.getSeconds());
+            return year + '-' + month + '-' + day + ' ' + hour + ':' + min + ':' + sec;
+            //return year+"-"+month+"-"day+" "+hour+":"+min+":"+sec;
+            //YYYYMMDDhhmmss
+        }
+		
+        
+    var LoadRealTimeData = function () {
+		$.ajax({
+			dataType: 'json', url: 'http://127.0.0.1:4444/StaticChart'
+		, success: function (result) {
+			if (result == null) {
+				setTimeout(LoadRealTimeData, 1000);
+				return;
+			}
+	   
+			if(newdatain)
+				LoadRealTimeData();
+			else
+				setTimeout(LoadRealTimeData,1000);
+		}
+		, 
+		error: function (result) {
+				setTimeout(LoadRealTimeData, 1000);
+			}
+        });
+	}
+	
+	var Dots=0;
+		var CheckStatus = function () {
+		$.ajax({
+			dataType: 'json', url: 'http://127.0.0.1:4444/CustomFirmware?Action=Status&TicketID='+guid
+		, success: function (result) {
+			if (result != null && result!="") {
+				if(result.Status==0){//wait for order
+					$('#Logs').css('color','darkblue')
+					$('#Logs').text('排隊中...目前還有'+result.QID+'人');
+					setTimeout(CheckStatus, 1000);
+				}
+				if(result.Status==1){//done
+					var urll="http://127.0.0.1:4444/CustomFirmware?Action=Download&TicketID="+guid;
+					var ms="燒錄空間占用"+result.Flash+'%,記憶體占用'+result.Memo+'%';
+					if(result.Flash>99||result.Memo>99){
+					$('#Logs').css('color','darkred')
+					$('#Logs').html('空間不足!，'+ms+'<br/><a href="'+urll+'">下載連結</a>');
+					}
+					else{
+					$('#Logs').css('color','darkgreen')
+					$('#Logs').html('製作完成，'+ms+'<br/><a href="'+urll+'">下載連結</a>');
+					
+					
+					}
+				
+				}
+				if(result.Status==2){//compiling
+					var D="";
+					if(Dots==0)
+						Dots++;
+					else if(Dots==1){
+						Dots++;
+						D=".";
+					}
+					else if(Dots==2){
+						Dots++;
+						D="..";
+					}
+					else if(Dots>=3){
+						D="...";
+						Dots=0;
+					}
+					$('#Logs').css('color','darkblue')
+					$('#Logs').text('製作中請稍後，請勿關閉本視窗!'+D);
+					setTimeout(CheckStatus, 1000);
+				
+				}
+				if(result.Status==-1){//compile err
+					$('#Logs').css('color','darkred')
+					$('#Logs').text('編譯錯誤，請通知我們您的配置');
+				
+				}
+				if(result.Status<-1){//not found
+					$('#Logs').css('color','red')
+					$('#Logs').text('單號已過期');
+				
+				}
+				return;
+			}
+		}
+		, 
+		error: function (result) {
+			}
+        });
+	}
+		
+		
+        ///setTimeout(LoadRealTimeData, 1000);
+       
+        $(document).ready(function () {
+           
+           
+			$('#Send').on( "click",function(){
+				Dots=0;
+				var data={};
+				data.PinDEF=true;
+				data.ResetPin=true;
+				data.DigitalPin=true;
+				data.AnalogPin=true;
+				data.SetPWMPin=true;
+				data.EEPROM=true;
+				data.GetVersion=true;
+				 
+				$( ".Module4060" ).each(function( index ) {
+				   console.log($(this).is(":checked"));
+				   console.log($(this).val());
+				   
+					data[$(this).val()]=$(this).is(":checked");
+				});
+				$( ".ModuleExt" ).each(function( index ) {
+				   console.log($(this).is(":checked"));
+				   console.log($(this).val());
+				   
+					data[$(this).val()]=$(this).is(":checked");
+				});
+				$.ajax({
+					dataType: 'text', url: 'http://127.0.0.1:4444/CustomFirmware',
+					data:{
+					
+						Action:'Add',
+						Picker:JSON.stringify(data)
+					}
+					, success: function (result) {
+					guid=result;
+					$('#TID').text("製作編號 : \r\n"+guid);
+					console.log(result);
+					setTimeout(CheckStatus, 1000);
+						/*if (result == null) {
+							setTimeout(LoadRealTimeData, 1000);
+							return;
+						}
+				   
+						if(newdatain)
+							LoadRealTimeData();
+						else
+							setTimeout(LoadRealTimeData,1000);*/
+					}
+					, 
+					error: function (result) {
+							setTimeout(LoadRealTimeData, 1000);
+						}
+					});
+			})
+        })
+		
+    </script>
+</head>
+<body>
+    <div style="width:100%;height:auto;" id="ChartsPool">
+   
+		<div class="LeftPicker">
+		   <div class="EachModule">
+		   <h3>基礎項目(必選)</h3>
+			</div>
+			<div class="EachModule">
+				<input disabled class="ModuleB" type="checkbox"  value="PinDEF" checked="checked" > 腳位開機預設
+			</div>
+			<div class="EachModule">
+				<input disabled class="ModuleB" type="checkbox"  value="ResetPin" checked="checked" > 腳位重設
+			</div>
+			<div class="EachModule">
+				<input disabled class="ModuleB" type="checkbox"  value="DigitalPin" checked="checked" > 數位腳位讀寫
+			</div>
+			<div class="EachModule">
+				<input disabled class="ModuleB" type="checkbox"  value="AnalogPin" checked="checked" > 類比腳位讀
+			</div>
+			<div class="EachModule">
+				<input disabled class="ModuleB" type="checkbox"  value="SetPWMPin" checked="checked" > PWM寫
+			</div>
+			<div class="EachModule">
+				<input disabled class="ModuleB" type="checkbox"  value="EEPROM" checked="checked" > EEPROM讀寫
+			</div>
+			<div class="EachModule">
+				<input disabled class="ModuleB" type="checkbox"  value="GetVersion" checked="checked" > 版本讀寫
+			</div>
+</br>
+		    <div class="EachModule">
+				<h3>4060/5012必要項目</h3>
+			</div>
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="RunServo" checked="checked"> 伺服馬達SG90
+			</div>
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="RunDCMotor" checked="checked"> 值流減速馬達N20
+			</div>
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="LCDPrint" checked="checked"> LCD (I2C 16x2)
+			</div>
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="SetBuzzer" checked="checked"> 蜂鳴器
+			</div>
+			
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="SetWS2812" checked="checked"> LED (WS2812)
+			</div>
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="Set8x8LCD" checked="checked"> LED (8x8 Matrix)
+			</div>
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="OLEDPrint" checked="checked"> OLED
+			</div>
+			
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="ReadUltrasonicValue" checked="checked"> 超音波測距
+			</div>
+			
+		    
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="ReadDHTValue" checked="checked"> 溫溼度(DHT12)
+			</div>
+			<div class="EachModule">
+				<input class="Module4060" type="checkbox"  value="ReadLightLumens" checked="checked"> 光照度
+			</div>
+		</div>
+		
+		<div class="MidPicker">
+			<div class="EachModule">
+					<h3>其他可擴充項目</h3>
+				</div>
+				<div class="EachModule">
+					<input class="ModuleExt" type="checkbox"  value="ReadPM25DensityType1"  > 空氣品質
+				</div>
+				<div class="EachModule">
+					<input class="ModuleExt" type="checkbox"  value="ReadInfraredInformation"   > 紅外線遙控
+				</div>
+				<div class="EachModule">
+					<input class="ModuleExt" type="checkbox"  value="ReadMPU9255" > 9軸感測器
+				</div>
+				<div class="EachModule">
+					<input class="ModuleExt" type="checkbox"  value="ReadBMP180"   > 氣壓感測器
+				</div>
+				<div class="EachModule">
+					<input class="ModuleExt" type="checkbox"  value="ReadWaterTemperature"   > 水溫感測器
+				</div>
+						
+			</div>
+		<div class="RightPicker">
+			<div class="EachModule">
+						<h3>雲端編譯</h3>
+			</div>
+		
+			
+		<input id="Send" type="button" value="送出"><div id="TID" class="TID">
+			
+			</div><br/><br/>
+			<div id="Logs" class="Logs">
+			</div>
+		</div>
+		<div style="width:100%;height:1px;clear:both"></div>
+	</div>
+</body>
+</html>

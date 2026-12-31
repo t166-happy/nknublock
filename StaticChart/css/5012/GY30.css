@@ -1,0 +1,310 @@
+.Module_GY30_Box{
+	
+	position:absolute;
+	left : 202px;
+	top:345px;
+	width:80px;
+	height:155px;
+	border-radius:5px;
+	transform-origin:center;
+			
+}
+.Module_GY30_MB{
+	
+	position:absolute;
+	left : 7px;
+	top:22px;
+	width:50px;
+	height:120px;
+	background-color:#04408b;
+	border-radius:3px;
+	
+	box-shadow: 1px 1px 0px#ccc,
+				2px 1px 0px #ccc;
+			
+}
+
+.Moudle_GY30_Hole_1
+{
+	position:absolute;
+	left : 3px;
+	top:102px;
+	width:10px;
+	height:10px;
+	background-color:#ddd;
+	border-radius:50%;
+	border:2px solid #fff;
+}
+.Moudle_GY30_Hole_2
+{
+	position:absolute;
+	left :33px;
+	top:102px;
+	width:10px;
+	height:10px;
+	background-color:#ddd;
+	border-radius:50%;
+	border:2px solid #fff;
+}
+
+.Module_GY30_IC_3P{
+	position:absolute;
+	height:10px;
+	width:4px;
+	background-color:black;
+	border:1px solid #fff;
+	left : 6px;
+	top:26px;
+}
+.Module_GY30_IC_3P_Pin{
+	width:4px;
+	height:3px;
+	background-color:silver;
+	border-radius:1px 0px 0px 1px;
+	position:absolute;
+}
+.GY30_3P1{
+	left:-5px;
+	top:0px;
+}
+.GY30_3P2{
+	left:-5px;
+	top:7px;
+}
+.GY30_3P3{
+	border-radius:0px 1px 1px 0px;
+	left:5px;
+	top:3.5px;
+}
+
+.Module_GY30_IC_3P_1{
+	position:absolute;
+	height:10px;
+	width:4px;
+	background-color:black;
+	border:1px solid #fff;
+	left : 23px;
+	top:26px;
+}
+.GY30_3P4{
+	top:0px;
+	
+	left:5px;
+	
+	border-radius:0px 1px 1px 0px;
+}
+.GY30_3P5{
+	top:7px;
+	
+	left:5px;
+	
+	border-radius:0px 1px 1px 0px;
+}
+.GY30_3P6{
+	border-radius:1px 0px 0px 1px;
+	left:-5px;
+	top:3.5px;
+}
+.Moudle_GY30_Resistor{
+	height:10px;
+	width:4px;
+	background-color:silver;
+	border:1px solid #fff;
+	left:4.5px;
+}
+.Moudle_GY30_Resistor_Mid{
+	height:4px;
+	width:4px;
+	background-color:#cd853f;
+	background-color:#333;
+	margin-top:3px;
+}
+.Module_GY30_R1{
+	position:absolute;
+	border-radius:1px;
+	top:9px;
+	left:8px;
+}
+.Module_GY30_R2{
+	position:absolute;
+	border-radius:1px;
+	top:9px;
+	left:18px;
+}
+.Module_GY30_R3{
+	position:absolute;
+	border-radius:1px;
+	top:9px;
+	left:40px;
+}
+.Module_GY30_R4{
+	position:absolute;
+	border-radius:1px;
+	top:26px;
+	left:36px;
+}
+
+.Module_GY30_R5{
+	position:absolute;
+	border-radius:1px;
+	top:75px;
+	left:8px;
+}
+
+.Module_GY30_R6{
+	position:absolute;
+	border-radius:1px;
+	top:75px;
+	left:35px;
+}
+
+.Module_GY30_R7{
+	position:absolute;
+	border-radius:1px;
+	top:43px;
+	left:36px;
+}
+.Module_GY30_R8{
+	position:absolute;
+	border-radius:1px;
+	top:43px;
+	left:26px;
+}
+
+
+.Module_GY30_SQURT{
+	
+	position:absolute;
+	left : 6px;
+	top:45px;
+	width:4px;
+	height:10px;
+	background-color:#BFA000;
+	border-radius:1px;
+	border:1px solid #fff;
+			
+}
+.Module_GY30_IC1{
+	
+	position:absolute;
+	left : 17px;
+	top:68px;
+	width:13px;
+	height:15px;
+	background-color:#333;
+	border-radius:2px;
+			
+	box-shadow: 1px 1px 0px#ccc;
+}
+.Module_GY30_IC1_Inner{
+	
+	position:absolute;
+	left : 3.5px;
+	top:4.5px;
+	width:6px;
+	height:6px;
+	background-color:rgba(0,0,30,0.5);
+}
+
+.Module_GY30_Pin{
+	position:absolute;
+	width:2px;
+	height:6px;
+	border-radius:1px;
+	background-color:silver;
+	top:-6px;
+	left:2px;
+}
+.GY30_P2{
+	top:-6px;
+	left:6px;
+}
+.GY30_P3{
+	top:-6px;
+	left:11px;
+}
+.GY30_P4{
+	top:15px;
+	left:2px;
+}
+.GY30_P5{
+	top:15px;
+	left:6px;
+}
+.GY30_P6{
+	top:15px;
+	left:11px;
+}
+
+.Moudle_GY30_Light_Box{
+	position:absolute;
+	left :-40px;
+	top:128px;
+	width:130px;
+	height:20px;
+	border-radius:5px 5px 5px 5px;
+	/*border:1px solid #fff;*/
+	cursor:pointer;
+	z-index:3;
+
+}
+
+.Moudle_GY30_Light{
+	left :-30px;
+	top:124px;
+	position:absolute;
+	width:24px;
+	height:24px;
+	border-radius:5px 5px 5px 5px;
+	z-index:5;
+	background-image:url('../../images/light.svg');
+	background-size:cover;
+	transform:rotate(180deg);
+}
+
+.Module_GY30_Label{
+    font-family: monospace;
+	font-size:9px;
+	transform:rotate(90deg) scale(0.4);
+	width:200px;
+	position:absolute;
+	left :50px;
+	top:40px;
+	transform-origin:top left;
+}
+.Module_GY30_Type{
+    font-family: monospace;
+	font-size:9px;
+	transform:rotate(90deg) scale(0.7);
+	
+	position:absolute;
+	left :9px;
+	top:98px;
+}
+
+
+.Module_GY30_Distance{
+	direction: rtl;
+	position:absolute;
+	left : -8px;
+	top:17px;
+	transform-origin: 0px 0px;
+	transform: rotate(90deg);
+}
+.Module_GY30_Distance_Label{
+	position:absolute;
+	left :-28px; 
+	top:-1px;
+	font-size:9px;
+	width:40px;
+}
+
+.Module_GY30_Distance_Label_Val{
+	
+	position:absolute;
+	left : 0px;
+	top:129px;
+	font-size:9px;
+	width:51px;
+	text-align:center;
+}

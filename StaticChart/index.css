@@ -1,0 +1,68 @@
+﻿body {
+    padding:0px;
+    margin:0px;
+}
+body * {
+	padding:0x;
+	margin:0px;
+    font-family: "Microsoft JhengHei" , "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.AChart
+{
+	width:470px;
+    border:solid 1px #1A237E;
+	height:50%;
+    margin-top:10px;
+	padding:1px;
+	margin-left:2px;
+	border-radius:3px; 
+    float:left;
+}
+
+.Header
+{ 
+    height:56px;
+    padding-left:35px;
+    color:white;
+    font-family:Calibri;
+    font-size:34px;
+    background-color: hsla(37, 95.2%, 50.6%, 1);
+}
+
+.header-center {
+    height:100%;
+    position: absolute;
+    top: 0;
+    left: calc(50% - 631px / 2);
+    cursor: default;
+    user-select: none;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -webkit-user-select: none;
+        -o-user-select: none;
+}
+
+.header-center-img {
+    height:46px;
+    padding: 5px 3px;
+}
+
+.header-center-text {
+    font-family: "New Century Schoolbook", "TeX Gyre Schola", serif;
+    vertical-align:super;
+    font-weight:bold;
+    font-size: 2.5rem;
+	font-family:微軟正黑體;
+}
+
+#versionDiv{
+    float: right;
+    padding:0.9rem;
+    font-size:20px;
+    font-weight: bold;
+    user-select: none;
+        -moz-user-select: none;
+        -khtml-user-select: none;
+        -webkit-user-select: none;
+        -o-user-select: none;
+}

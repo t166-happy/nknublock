@@ -1,0 +1,175 @@
+﻿body {
+    padding:0px;
+    margin:0px;
+}
+body * {
+	
+    font-family: "Microsoft JhengHei" , "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.DebugTools{
+	height:30px;
+	padding-top:15px;
+	margin-left:20px;
+	
+	padding:auto;
+	margin:auto;
+	width:680px;
+}
+.ComboBox
+{
+	padding:auto;
+	margin:auto;
+	margin-top:5px;
+	overflow:hidden;
+}
+.ExtBox{
+	padding:auto;
+	margin:auto;
+	width:700px;
+	height:130px;
+	border-radius:20px 20px 8px 8px;
+	border:1.5px solid #333;
+	margin-top:0px;
+	box-shadow: 1px 1px 0px #ccc,
+				2px 2px 0px #ccc,
+				3px 3px 0px #ccc;
+    background-color: #222;
+	position:relative;
+	color:white;
+	z-index:1;
+}
+.MainBox{
+	padding:auto;
+	margin:auto;
+	width:700px;
+	height:570px;
+	border-radius:8px 8px 20px 20px;
+	border-left:1.5px solid #aaa;
+	border-right:1.5px solid #aaa;
+	border-bottom:1.5px solid #aaa;
+	margin-top:0px;
+	box-shadow: 1px 1px 0px #ccc,
+				2px 2px 0px #ccc,
+				3px 3px 0px #ccc;
+    background-color: #222;
+	position:relative;
+	color:white;
+	z-index:2;
+}
+.Devices{
+	position:absolute;
+	height:100%;
+	width:100%;
+}
+.InfoOverlay{
+	position:absolute;
+	height:100%;
+	width:100%;
+}
+.Info{
+	position:absolute;
+	color: white;
+	width:auto;
+	display: inline-block;
+	font-family:Times;
+	font-weight:900;
+	font-size:0.9em;
+	font-family:微軟正黑體;
+	font-weight:bolder;
+}
+.B_Title{
+	font-size:1.1em;
+	top:545px;
+	left:130px;
+	font-family:微軟正黑體;
+}
+.C_Title{
+	font-size:0.9em;
+	top:195px;
+	left:537px;
+	font-family:微軟正黑體;
+	transform:rotate(-90deg);
+	width:300px;
+}
+.D_Title{
+
+	font-size:0.7em;
+	top:275px;
+	left:-140px;
+	font-family:微軟正黑體;
+	transform:rotate(90deg);
+	width:300px;
+}
+.E_Title{
+	font-size:0.85em;
+	top:80px;
+	left:-60px;
+	font-family:微軟正黑體;
+	transform-origin:center;
+	transform:rotate(90deg);
+	width:140px;
+}
+.F_Title{
+	font-size:0.85em;
+	top:-38px;
+	left:537px;
+	font-family:微軟正黑體;
+	transform:rotate(-90deg);
+	width:300px;
+}
+.FanLabel{
+	top:155px;
+	left:88px;
+}
+.US{
+	top:323px;
+	left:43px;
+	font-family:微軟正黑體;
+}
+.Buzzer{
+	top:165px;
+	left:489px;
+}
+.RGB{
+	top:230px;
+	left:597px;
+}
+
+.OLED{
+	top:354px;
+	left:557px;
+	font-size:0.8em;
+}
+.Hall{
+	top:520px;
+	left:55px;
+	font-size:0.8em;
+}
+.GY30{
+	top:520px;
+	left:195px;
+	font-size:0.8em;
+}
+.DHT{
+	top:520px;
+	left:345px;
+	font-size:0.8em;
+}
+.Sticker{
+	top:450px;
+	left:620px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+.SG90{
+	top:110px;
+	left:117px;
+	font-size:0.8em;
+	font-family:微軟正黑體;
+}
+.N20{
+	top:110px;
+	left:495px;
+	font-size:0.8em;
+	font-family:微軟正黑體;
+}

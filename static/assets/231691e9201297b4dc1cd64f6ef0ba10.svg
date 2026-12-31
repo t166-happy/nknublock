@@ -1,0 +1,11 @@
+<svg width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+
+ <g>
+  <title>background</title>
+  <rect fill="none" id="canvas_background" height="32" width="32" y="-1" x="-1"/>
+ </g>
+ <g>
+  <title>Layer 1</title>
+  <path stroke="#3949AB" stroke-linejoin="round" stroke-linecap="round" fill="#3949AB" id="svg_1" d="m27.618406,13.14086l-6.744356,0l0,-9.877702l-10.116534,0l0,9.877702l-6.744356,0l11.802623,11.523986l11.802623,-11.523986zm-23.605247,14.816553l0,3.292567l23.605247,0l0,-3.292567l-23.605247,0z" class="st0"/>
+ </g>
+</svg>

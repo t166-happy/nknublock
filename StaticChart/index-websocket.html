@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title></title>
+
+    <link type="text/css" href="index.css" rel="stylesheet" />
+    <script src="js/jquery.min.js"></script>
+    <script src="js/highcharts.js"></script>
+    <script src="js/highcharts-more.js"></script>
+    <script src="js/chartsLib.js"></script>
+    <script src="js/ws.js"></script>
+    <script>
+		var MaxPoints=3600;
+		wsUri = "ws://127.0.0.1:4446/ChartIO";
+        var Charts = [];
+        var ChartsDataSN = [];
+        var CreatHTMLBlock = function (CID) {
+            $("#ChartsPool").append('<div class="AChart" id="Chart_' + CID + '" style="min-height:300px;"> </div>');
+        }
+        var DeleteHTMLBlock = function (CID) {
+            $('#Chart_' + CID).remove();
+        }
+        function pad(v) {
+            return (v < 10) ? '0' + v : v
+        }
+
+        function getDateString(d) {
+            var year = d.getFullYear();
+            var month = pad(d.getMonth() + 1);
+            var day = pad(d.getDate());
+            var hour = pad(d.getHours());
+            var min = pad(d.getMinutes());
+            var sec = pad(d.getSeconds());
+            return year + '-' + month + '-' + day + ' ' + hour + ':' + min + ':' + sec;
+            //return year+"-"+month+"-"day+" "+hour+":"+min+":"+sec;
+            //YYYYMMDDhhmmss
+        }
+        var MaxOPM = -9999;
+        var MinOPM = 9999;
+        var Find = function (CID) {
+            for(var k=0;k<Charts.length;k++)
+            {
+                if (Charts[k] == CID)
+                    return true;
+            }
+            return false;
+        }
+        var FindDataSNIndex = function (CID) {
+            for(var k=0;k<Charts.length;k++)
+            {
+                if (Charts[k] == CID)
+                    return k;
+            }
+            return -1;
+        }
+		
+		
+		var onMsg=function(e){
+			var result=e.data;
+			if(result==null||result=="")
+				return;
+			var result=JSON.parse(result); 
+			
+			for (var k = 0; k < Charts.length; k++)
+            {
+				if(result.length==0)
+				{
+                    DeleteHTMLBlock(Charts[k]);
+					if(k==Charts.length-1){
+						ChartsDataSN=[];
+						Charts=[];
+						break;
+					}
+					continue;
+				}
+                var NeedDelete = true;
+                for (var i = 0; i < result.length; i++) {
+                    if(Charts[k]==result[i].ID)
+                    {
+                        NeedDelete = false;
+                        break;
+                    }
+                }
+                if(NeedDelete)
+                {
+                    DeleteHTMLBlock(Charts[k]);
+					Charts.splice(k, 1);
+					ChartsDataSN.splice(k, 1);
+                }
+            }
+            for (var i = 0; i < result.length; i++) {
+                //Insert
+                if(!Find(result[i].ID))
+                {
+					CreatHTMLBlock(result[i].ID);
+                    InitChart(result[i].CType,result[i].ID, result[i].Title, result[i].XName, result[i].YName, result[i].xUnit,result[i].Unit,result[i].ChartType,result[i].xAxisIsDate,result[i].ASC);
+                    Charts.push(result[i].ID);
+					ChartsDataSN.push(-1);
+				}
+			
+				if(result[i].Value==null){
+					continue;
+				}
+				var idx=FindDataSNIndex(result[i].ID);
+				
+				
+				console.log("Chart="+result[i].ID+","+ChartsDataSN[idx]+"->"+result[i].SN);
+				if(idx!=-1&&ChartsDataSN[idx]==result[i].SN){
+					continue;
+				}
+				newdatain=1;
+				ChartsDataSN[idx]=result[i].SN;
+				
+				var chart = $('#Chart_'+result[i].ID).highcharts();
+			   
+				var F = 0.0;
+				F =  parseFloat(result[i].Value);//.toFixed(2);//parseFloat(result[i].Average.toFixed(2));
+				var TT = (new Date()).getTime();
+				TT = (TT) - new Date().getTimezoneOffset() *60*1000;
+				DateV = new Date().toLocaleString();
+				
+				
+				var currentSeries=undefined;
+				chart.series.forEach((series) => {
+					if(series.name==result[i].ColorName)
+					{
+						currentSeries=series;
+					}
+				
+				});
+				var needInit=false;
+				if (currentSeries == undefined)
+				{
+					chart.addSeries({ name: result[i].ColorName, data: [ ] ,color:result[i].Color});
+					needInit=true;
+				}
+				chart.series.forEach((series) => 
+				{
+					if(series.name==result[i].ColorName)
+					{
+						currentSeries=series;
+						//xaxis is cateogry mode
+						if( (result[i].ASC=="-1" || result[i].ASC==-1)  && (result[i].xAxisIsDate==0)  && result[i].CType!= "scatter" )
+						{
+							if(needInit)
+							{
+								chart.xAxis[0].categories.forEach((cat) => 
+								{
+									currentSeries.addPoint({name:cat,category: cat,y:null});
+								});
+							}
+						}
+					}
+				});
+				if (currentSeries.data.length > MaxPoints && (result[i].xAxisIsDate==1)  ) {
+					if(result[i].xAxis!='' && result[i].xAxis!=null)
+					{
+						currentSeries.addPoint(  {x: /*parseInt*/(result[i].xAxis),y: F}, true, true);
+					}
+					else
+					{
+						currentSeries.addPoint([TT, F], true, true);
+					}
+				}
+				else 
+				{
+					//xaxis is cateogry mode
+					if( (result[i].ASC=="-1" || result[i].ASC==-1)  && (result[i].xAxisIsDate==0)  )
+					{
+						if(result[i].CType == "scatter")
+						{
+							var FindX=0;
+							for(var k=0;k<currentSeries.data.length;k++)
+							{
+								if(""+currentSeries.data[k].name==(""+result[i].xAxis))
+								{
+									currentSeries.addPoint({x:currentSeries.data[k].category,y:F,name: (""+result[i].xAxis)});
+								    //currentSeries.addPoint([currentSeries.data[k].category,F]);
+									FindX=1;
+									break;
+								}
+							}
+							if(FindX==0)
+							{
+							
+								currentSeries.addPoint({name:(""+result[i].xAxis),category: (""+result[i].xAxis),y:F});
+							}
+							chart.redraw();
+							return;
+						}
+						var FindX=0;
+						for(var k=0;k<chart.xAxis[0].categories.length;k++)
+						{
+							if((""+chart.xAxis[0].categories[k])==(""+result[i].xAxis))
+							{
+								FindX=1;
+								break;
+							}
+						}
+						if(FindX==0 && result[i].CType!= "scatter")//new x-axis
+						{
+							var categories = chart.xAxis[0].categories;
+							categories.push(""+result[i].xAxis);
+							chart.xAxis[0].setCategories(categories, true, true);
+							chart.series.forEach((series) => 
+							{
+								if(series.name==result[i].ColorName)
+								{
+									series.addPoint({name:(""+result[i].xAxis),category: (""+result[i].xAxis),y:F});
+								}
+								else
+								{
+									series.addPoint({name:(""+result[i].xAxis),category: (""+result[i].xAxis),y:null});
+								}
+							});
+						}
+						else
+						{
+							var FindP=0;
+							for(var k=0;k<currentSeries.data.length;k++)
+							{
+								if((""+currentSeries.data[k].category)==(""+result[i].xAxis))
+								{
+									if(result[i].CType!= "scatter")
+									{
+										currentSeries.data[k].update(F); 
+									}
+									else
+									{
+										currentSeries.addPoint([k,F]);
+									}
+									FindP=1;
+									break;
+								}
+							}
+							if(FindP==0)
+							{
+							     currentSeries.addPoint({name:(""+result[i].xAxis),category: (""+result[i].xAxis),y:F});
+							}
+						}
+					}
+					else
+					{
+						if(result[i].xAxis!='' && result[i].xAxis!=null)
+						{
+						
+							if(result[i].CType!= "scatter"){
+								var FindX=0;
+								for(var k=0;k<currentSeries.data.length;k++)
+								{
+									if(currentSeries.data[k].category==(""+result[i].xAxis))
+									{
+										currentSeries.data[k].update(F); 
+										FindX=1;
+										break;
+									}
+								}
+								if(FindX==0)
+								{
+									currentSeries.addPoint({x: parseFloat(result[i].xAxis),y: F});
+								}
+							}
+							else
+								currentSeries.addPoint({x: parseFloat(result[i].xAxis),y: F});
+						}
+						else
+						{
+							currentSeries.addPoint([TT, F]);
+						}
+					}
+				}
+				chart.reflow();
+				chart.redraw();
+			}
+		}
+		var onConnected=function(e){
+		}
+		var onClosed=function(e){
+		}
+		var onErr=function(e){
+			
+		}
+        
+		
+		
+		
+        //setTimeout(LoadRealTimeData, 1000);
+        var CheckWS=function(){
+			if(!CheckConnection()){
+				try { 
+				 
+					BindWebSocket(onConnected,onMsg,onClosed,onErr);
+				}
+				catch (e) {
+				}
+			}
+			
+			setTimeout(CheckWS, 2000);
+		}
+        $(document).ready(function () {
+		
+			CheckWS();
+            ////CreatHTMLBlock('1');
+            ////InitChart("1","ca", "A", "B");
+            //CreatHTMLBlock('2');
+            //InitChart("2", "cb", "A", "B");
+            //CreatHTMLBlock('3');
+            //InitChart("3", "cc", "A", "B");
+            //CreatHTMLBlock('4');
+            //InitChart("4", "cd", "A", "B");
+            //DeleteHTMLBlock('1');
+
+           $([window, document]).focusin(function(){
+				$(window).trigger('resize');
+		   }).focusout(function(){
+		   });
+		   
+		   
+        })
+    </script>
+</head>
+<body>
+    <div style="width:100%;height:auto;" id="ChartsPool">
+		<div style="width:100%;height:1px;clear:both"></div>
+    </div>
+</body>
+</html>

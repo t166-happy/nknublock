@@ -1,0 +1,216 @@
+.Module_RGB
+{
+	position:absolute;
+	left : 600px;
+	top:18px;
+	width:42px;
+	height:207px;
+	background-color:green;
+	border-radius:5px;
+	
+	box-shadow: 1px 1px 0px #ccc,
+				2px 2px 0px #ccc;
+}
+.Moudle_RGB_Resistor{
+	height:11px;
+	width:5px;
+	background-color:silver;
+	border:1px solid #fff;
+	left:4.5px;
+}
+.Moudle_RGB_Resistor_Mid{
+	height:5px;
+	width:5px;
+	background-color:#cd853f;
+	margin-top:3px;
+}
+.Module_RGB_R1{
+	position:absolute;
+	border-radius:1px;
+	top:5px;
+}
+.Module_RGB_R2{
+	position:absolute;
+	border-radius:1px;
+	top:31px;
+}
+.Module_RGB_R3{
+	position:absolute;
+	border-radius:1px;
+	top:68px;
+}
+.Module_RGB_R4{
+	position:absolute;
+	border-radius:1px;
+	top:88px;
+}
+.Module_RGB_R5{
+	position:absolute;
+	border-radius:1px;
+	top:110px;
+}
+.Module_RGB_R6{
+	position:absolute;
+	border-radius:1px;
+	top:131px;
+}
+.Module_RGB_R7{
+	position:absolute;
+	border-radius:1px;
+	top:165px;
+}
+.Module_RGB_R8{
+	position:absolute;
+	border-radius:1px;
+	top:189px;
+}
+.Module_RGB_H1{
+	position:absolute;
+	border-radius:50px;
+	height:10px;
+	width:10px;
+	background-color:#fff;
+	left:2px;
+	top:48px;
+	box-shadow: 1px 1px 0px #ccc;
+}
+.Module_RGB_H2{
+	position:absolute;
+	border-radius:50px;
+	height:10px;
+	width:10px;
+	background-color:#fff;
+	left:2px;
+	top:149px;
+	box-shadow: 1px 1px 0px #ccc;
+}
+.Module_RGB_Core_Out
+{
+	position:absolute;
+	left :15px;
+	top:2px;
+	width:28px;
+	height:200px;
+}
+
+.Module_RGB_Core_Each
+{
+	position:relative;
+	width:22px;
+	height:22px;
+	background-color:#fff;
+	box-shadow: 1px 1px 0px #ddd;
+	border-radius:2px;
+	margin-top:3px;
+}
+.Module_RGB_Core_Out_Isolate{
+	width:21px;
+	height:21px;
+	isolation: isolate;
+	display:block;
+	position:relative;
+}
+.Module_RGB_Core_R
+{
+	position:absolute;
+	left : 2px;
+	top:2px;
+	width:18px;
+	height:18px;
+	border-radius:50%;
+	background-color:rgba(255,0,0,1);
+	mix-blend-mode: screen;
+	/*transition: background-color 5ms ease;*/
+}
+
+.Module_RGB_Core_G
+{
+	position:absolute;
+	left : 2px;
+	top:3px;
+	width:18px;
+	height:18px;
+	border-radius:50%;
+	background-color:rgba(0,255,0,1);
+	mix-blend-mode: screen;
+	/*transition: background-color 5ms ease;*/
+	
+}
+.Module_RGB_Core_B
+{
+	position:absolute;
+	left : 3px;
+	top:3px;
+	width:18px;
+	height:18px;
+	border-radius:50%;
+	background-color:rgba(0,0,255,1);
+	mix-blend-mode: screen;
+	/*transition: background-color 5ms ease;*/
+	
+}
+.Module_RGB_Label
+{
+	position:absolute;
+	left : 7px;
+	top:5px;
+	width:50px;
+	height:60px;
+	font-size:12px;
+	color:white;
+	font-weight:bolder;
+}
+.Module_8x8_Label
+{
+	position:absolute;
+	left : -9px;
+	top:145px;
+	font-size:13px;
+	width:250px;
+	color:white;
+	
+}
+.Module_8x8_Box
+{
+	position:absolute;
+	left : 293px;
+	top:195px;
+	width:138px;
+	height:138px;
+	border-top:1px solid #ccc;
+	border-left:1px solid #ccc;
+	border-radius:5px;
+}
+.Module_8x8
+{
+	position:absolute;
+	width:138px;
+	height:138px;
+	background-color:#222
+	border-radius:5px;
+	box-shadow: 1px 1px 0px #ccc,
+				2px 2px 0px #ccc;
+				
+}
+.Module_LED_Node_G{
+	margin-left:2px;
+	margin-top:2px;
+	width:15px;
+	height:15px;
+	background-color:gray;
+	display:inline-block;
+	border-radius:3px;
+	float:left;
+}
+
+.Module_LED_Node_R{
+	margin-left:2px;
+	margin-top:2px;
+	width:15px;
+	height:15px;
+	background-color:#ff1744;
+	display:inline-block;
+	border-radius:3px;
+	float:left;
+
+}

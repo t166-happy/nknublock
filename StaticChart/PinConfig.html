@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <script type="text/javascript" src="../nknu-web-bridge.js"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title></title>
+
+    <link type="text/css" href="index.css" rel="stylesheet" />
+    <link type="text/css" href="PinConfig.css" rel="stylesheet" />
+    <script src="js/jquery.min.js"></script>
+    <script>
+
+    </script>
+</head>
+<body>
+    <div style="width:100%;height:auto;" id="ChartsPool">
+		<h3>下列情形會將腳位設為指定狀態</h5>
+		<p>
+			<ol>
+				<li>設備剛開機的時候會設定一次</li>
+				<li>按下NKNUBLOCK停止按鈕的時候</li>
+			</ol>
+		</p>
+		<script>
+		$(document).ready(function(){
+		var b_ver=1;//1=自訂,2=教學板
+			$('#Send').click(function(){
+				var dat='';
+				for(var i=2;i<=21;i++)
+				{
+					if($("#D_"+(i)).prop('checked')==true)
+						dat=dat+'1'
+					else
+						dat=dat+'0'
+				}
+				dat+=''+b_ver;
+				var jqxhr = $.ajax( "http://127.0.0.1:4444/GO?Data=S 49 "+ dat)
+				  .done(function(dat) {
+					  if(dat=='OK')
+					  {
+						alert('設定成功!');
+					  }
+					  else
+					  {
+						alert("設定失敗，請先連線");
+					  }
+				  })
+				  .fail(function() {
+						alert("設定失敗，請先連線");
+				  })
+			})
+			$('#Read').click(function(){
+				$("select[name='ClassContext']").val(0);
+				var jqxhr = $.ajax( "http://127.0.0.1:4444/GO?Data=G 48" )
+				  .done(function(dat) {
+					  if(dat!=null)
+					  {
+						if(dat=='')
+						{
+							alert("讀取失敗，請先連接Arduino");
+						}
+						else if(dat.length>=20)
+						{
+						
+							for(var i=0;i<20;i++)
+							{
+								if(dat[i]=='1')
+								{
+									$("#D_"+(i+2)).prop("checked",true);
+									$("#D_"+(i+2)).parent().css("background-color","darkgreen");
+								}
+								else
+								{
+									$("#D_"+(i+2)).prop("checked",false);
+									$("#D_"+(i+2)).parent().css("background-color","white");
+								}
+								
+							}
+							if(dat.length>20)
+							{
+							    var btype=parseInt(dat[20]);
+								b_ver=btype;
+								$("#ClassContext").prop('selectedIndex',btype );
+							}
+							alert('讀取成功!');
+						}
+						else{
+							alert("讀取失敗，資料有誤");
+						}
+					  }
+					  else
+					  {
+						alert("讀取失敗，請先連線");
+					  }
+				  })
+				  .fail(function() {
+						alert("讀取失敗，請先開啟NKNUBLOCK");
+				  })
+			})
+			
+			
+			$("input[name='HorL']").change(function () {
+					if($(this).prop('checked'))
+						$(this).parent().css("background-color","darkgreen");
+					else
+						$(this).parent().css("background-color","white");
+			 });
+			 
+			
+			$("select[name='ClassContext']").change(function () {
+					var idx=$("select[name='ClassContext']").val();
+					b_ver=1;
+					if(idx==0)
+						return;
+					b_ver=idx;
+					var dat=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+					if(idx==2||idx==3||idx==4||idx==5)
+					 dat=[0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0];
+					for(var i=2;i<=21;i++)
+					{
+						$("#D_"+(i)).prop("checked",dat[i-2]==0?false:true);
+						if(dat[i-2]==0)
+							$("#D_"+(i)).parent().css("background-color","white");
+							else
+						$("#D_"+(i)).parent().css("background-color","darkgreen");
+					}
+			 });
+			 
+			/*$('#Reset').click(function(){
+				for(var i=2;i<=21;i++){
+					$("#D_"+(i)).attr("checked",false);
+					$("#D_"+(i)).parent().css("background-color","white");
+				}
+			})*/
+			 
+		})
+		</script>
+		<p class="Action">
+		<button id="Send">保存到Ardunio</button>　
+		情境模板 : <select name="ClassContext" id="ClassContext">
+			<option value="0">請選擇</option>
+			<option value="1">預設全低電位</option>
+			<option value="2">公版教學板4060</option>
+			<option value="3">公版教學板5012</option>
+			<option value="4">公版教學板5016A</option>
+			<option value="5">公版教學板5016B</option>
+		</select>
+		<button id="Read" style="float:right">讀取</button>
+		</p>
+		<p>
+			<table>
+				<thead>
+					<tr>
+						<th>數位腳位</th>
+						<th>高電位</th>
+						<th>備註</th>
+						<th>類比腳位</th>
+						<th>高電位</th>
+						<th>備註</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td class="RowHightLight">D2</td>
+						<td><input type="checkbox" id="D_2" name="HorL"/></td>
+						<td>-</td>
+						<td class="RowHightLight">-</td>
+						<td>-</td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D3</td>
+						<td><input type="checkbox" id="D_3" name="HorL"/></td>
+						<td>PWM-T2</td>
+						<td class="RowHightLight">-</td>
+						<td>-</td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D4</td>
+						<td><input type="checkbox" id="D_4" name="HorL"/></td>
+						<td>-</td>
+						<td class="RowHightLight">-</td>
+						<td>-</td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D5</td>
+						<td><input type="checkbox" id="D_5" name="HorL"/></td>
+						<td>PWM-T0</td>
+						<td class="RowHightLight">-</td>
+						<td>-</td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D6</td>
+						<td><input type="checkbox" id="D_6" name="HorL"/></td>
+						<td>PWM-T0</td>
+						<td class="RowHightLight">A7</td>
+						<td><input type="checkbox" id="D_21" name="HorL"/></td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D7</td>
+						<td><input type="checkbox"  id="D_7" name="HorL"/></td>
+						<td>-</td>
+						<td class="RowHightLight">A6</td>
+						<td><input type="checkbox"  id="D_20" name="HorL"/></td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D8</td>
+						<td><input type="checkbox"  id="D_8"  name="HorL"/></td>
+						<td>-</td>
+						<td class="RowHightLight">A5</td>
+						<td><input type="checkbox"  id="D_19" name="HorL"  /></td>
+						<td>I2C</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D9</td>
+						<td><input type="checkbox" id="D_9" name="HorL"/></td>
+						<td>PWM-T1</td>
+						<td class="RowHightLight">A4</td>
+						<td><input type="checkbox" id="D_18" name="HorL"/></td>
+						<td>I2C</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D10</td>
+						<td><input type="checkbox" id="D_10" name="HorL"/></td>
+						<td>PWM-T1</td>
+						<td class="RowHightLight">A3</td>
+						<td><input type="checkbox" id="D_17" name="HorL"/></td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D11</td>
+						<td><input type="checkbox" id="D_11"  name="HorL"/></td>
+						<td>PWM-T2</td>
+						<td class="RowHightLight">A2</td>
+						<td><input type="checkbox" id="D_16" name="HorL"/></td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D12</td>
+						<td><input type="checkbox" id="D_12" name="HorL"/></td>
+						<td>-</td>
+						<td class="RowHightLight">A1</td>
+						<td><input type="checkbox" id="D_15" name="HorL"/></td>
+						<td>-</td>
+					</tr>
+					<tr>
+						<td class="RowHightLight">D13</td>
+						<td><input type="checkbox" id="D_13" name="HorL"/></td>
+						<td>LED</td>
+						<td class="RowHightLight">A0</td>
+						<td><input type="checkbox" id="D_14" name="HorL"/></td>
+						<td>-</td>
+					</tr>
+				</tbody>
+			</table>
+		</p>
+<h3>備註:</h3>
+
+<div class="EachLine">
+	<div class="TextSeg">1. </div>
+	<div class="ServoImg" ></div>
+	<div class="TextSeg">伺服馬達積木使用Timer1，執行時會造成D9,D10腳位的PWM功能失效</div>
+</div>
+<div class="EachLine">
+	<div class="TextSeg">2. </div>
+	<div class="BuzzerImg" ></div>
+	<div class="TextSeg">蜂鳴器積木使用Timer2，執行時會造成D3,D11腳位的PWM功能失效</div>
+</div>
+<div class="EachLine">
+3. 蜂鳴器長時間在低電位會發燙，不播放時應拉高該腳位
+</div>
+<div class="EachLine">
+4. EEPROM 901~1024為保留區間，如無原因請不要複寫
+</div>
+    </div>
+</body>
+</html>

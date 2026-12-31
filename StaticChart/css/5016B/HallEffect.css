@@ -1,0 +1,405 @@
+.Module_Hall_Box{
+	
+	transform:rotate(-90deg);
+	position:absolute;
+	left : 520px;
+	top:-50px;
+	width:80px;
+	height:155px;
+	border-radius:5px;
+	transform-origin:center;
+			
+}
+.Module_Hall_MB{
+	
+	position:absolute;
+	left : -20px;
+	top:22px;
+	width:50px;
+	height:120px;
+	background-color:#B51500;
+	border-radius:3px 3px 2px 2px;
+	
+	box-shadow: 1px 1px 0px#ccc,
+				2px 1px 0px #ccc;
+			
+}
+
+.Module_Hall_IC1{
+	
+	position:absolute;
+	left : 5px;
+	top:48px;
+	width:20px;
+	height:15px;
+	background-color:#333;
+	border-radius:2px;
+			
+	box-shadow: 1px 1px 0px#ccc;
+}
+
+.Module_Hall_Pin{
+	position:absolute;
+	width:3px;
+	height:6px;
+	border-radius:1px;
+	background-color:silver;
+	top:-6px;
+	left:1px;
+}
+.HP2{
+	top:-6px;
+	left:6px;
+}
+.HP3{
+	top:-6px;
+	left:11px;
+}
+.HP4{
+	top:-6px;
+	left:16px;
+}
+
+
+.HP5{
+	top:15px;
+	left:1px;
+}
+.HP6{
+	top:15px;
+	left:6px;
+}
+.HP7{
+	top:15px;
+	left:11px;
+}
+.HP8{
+	top:15px;
+	left:16px;
+}
+.Module_Hall_R{
+	
+	position:absolute;
+	left : 30px;
+	top:38px;
+	width:15px;
+	height:35px;
+	background-color:#04408b;
+	border-radius:2px;
+			
+	box-shadow: 1px 1px 0px#ccc,
+				1px 1px 0px #ccc;
+}
+
+.Module_Hall_R_Circle{
+	
+	position:absolute;
+	left : 4px;
+	top:2px;
+	width:8px;
+	height:8px;
+	background-color:#BFA000;
+	border-radius:50%;
+	box-shadow: 0.5px 0.5px 0px #ccc;
+			
+}
+.Module_R_Label{
+	position:absolute;
+	transform:rotate(90deg) scale(0.55);
+	font-size:9px;
+	width:40px;
+	left : -10px;
+	top:15px;
+}
+.Module_Hall_Clip{
+	
+	position:absolute;
+	left :12px;
+	top:102px;
+	width:28px;
+	height:20px;
+	background-color:#222;
+	border-radius:5px 5px 0px 0px;
+	
+	box-shadow: -1px -1px 0px #ccc,
+				1px -1px 0px #ccc;
+	z-index:1;
+			
+}
+.Module_Hall_Inner{
+	
+	position:absolute;
+	left : 105px;
+	top:20px;
+	width:10px;
+	height:10px;
+	background-color:#eee;
+	border-radius:50%;
+			
+}
+.Module_Hall_Label{
+	
+	position:absolute;
+	left : 13px;
+	top:10px;
+	color:white;
+	font-size:12px;
+}
+.Module_Hall_Hole{
+	
+	position:absolute;
+	left : 17px;
+	top:16px;
+	width:12px;
+	height:12px;
+	background-color:#ddd;
+	border-radius:50%;
+	border:2px solid #fff;	
+}
+.Module_Hall_S_P1{
+	
+	position:absolute;
+	left : 13px;
+	top:92px;
+	width:6px;
+	height:6px;
+	background-color:silver;
+	border-radius:40%;
+}
+
+.Module_Hall_S_P2{
+	
+	position:absolute;
+	left : 21px;
+	top:92px;
+	width:6px;
+	height:6px;
+	background-color:silver;
+	border-radius:40%;
+}
+
+.Module_Hall_S_P3{
+	position:absolute;
+	left : 29px;
+	top:92px;
+	width:6px;
+	height:6px;
+	background-color:silver;
+	border-radius:40%;
+}
+.Module_Hall_IC_Sensor{
+	
+	position:absolute;
+	left : 17px;
+	top:110px;
+	width:15px;
+	height:10px;
+	background-color:#333;
+	border-radius:2px;
+	border:1px solid #fff;
+	z-index:4;
+}
+.Moudle_Hall_L1
+{
+	position:absolute;
+	left : 13px;
+	top:92px;
+	z-index:3;
+	width:30px;
+	height:20px;
+}
+.Moudle_Hall_L2
+{
+	position:absolute;
+	left : 21px;
+	top:92px;
+	z-index:3;
+	width:30px;
+	height:20px;
+}
+.Moudle_Hall_L3
+{
+	position:absolute;
+	left : 29px;
+	top:92px;
+	z-index:3;
+	width:30px;
+	height:20px;
+}
+.Moudle_Hall_Hole_1
+{
+	position:absolute;
+	left : 3px;
+	top:112px;
+	width:3px;
+	height:3px;
+	background-color:#ddd;
+	border-radius:50%;
+	border:1px solid #fff;
+}
+.Moudle_Hall_Hole_2
+{
+	position:absolute;
+	left :43px;
+	top:112px;
+	width:3px;
+	height:3px;
+	background-color:#ddd;
+	border-radius:50%;
+	border:1px solid #fff;
+}
+
+
+.Moudle_Hall_NS{
+	left :60px;
+	top:132px;
+	position:absolute;
+	width:17px;
+	height:32px;
+	background-color:#fff;
+	border-radius:5px 5px 5px 5px;
+	border:1px solid #fff;
+	z-index:5;
+	font-size:9px;
+	/*transform:rotate(180deg);*/
+	transform:scale(0.8);
+	transition: transform .4s ease-in-out;  
+	cursor:pointer;
+}
+.Moudle_Hall_N{ 
+	width:15px;
+	height:16px;
+	background-color:#fff;
+	z-index:5;
+	background-color:#B22222;
+	float:left;
+	border-radius:5px 0px 0px 5px;
+	font-weight:bolder;
+	text-align:center;
+	line-height:16px;
+	font-size:9px;
+	transform:rotate(90deg);
+	margin-left:1px;
+}
+
+.Moudle_Hall_S{
+	width:15px;
+	height:16px;
+	background-color:#fff;
+	z-index:5;
+	background-color:#0000CD;
+	float:left;
+	border-radius:0px 5px 5px 0px;
+	font-weight:bolder;
+	text-align:center;
+	line-height:16px;
+	font-size:9px;
+	transform:rotate(90deg);
+	margin-left:1px;
+}
+
+.Module_Hall_Distance{
+	direction: rtl;
+	position:absolute;
+	left : 80px;
+	top:27px;
+	transform-origin: 0px 0px;
+	transform: rotate(90deg);
+}
+.Module_Hall_Distance_Label{
+	position:absolute;
+	left :55px; 
+	top:7px;
+	font-size:9px;
+	width:30px;
+	transform: rotate(90deg);
+}
+
+.Module_Hall_Distance_Label_Val{
+	
+	position:absolute;
+	left : 0px;
+	top:140px;
+	font-size:9px;
+	width:51px;
+	text-align:center;
+	transform: rotate(90deg);
+}
+
+.Moudle_Hall_Resistor{
+	height:10px;
+	width:4px;
+	background-color:silver;
+	border:1px solid #fff;
+	left:4.5px;
+}
+.Moudle_Hall_Resistor_Mid{
+	height:4px;
+	width:4px;
+	background-color:#cd853f;
+	background-color:#333;
+	margin-top:3px;
+}
+.Module_Hall_R1{
+	position:absolute;
+	border-radius:1px;
+	top:9px;
+}
+.Module_Hall_R2{
+	position:absolute;
+	border-radius:1px;
+	top:9px;
+	left:41px;
+}
+
+.Module_Hall_R3{
+	position:absolute;
+	border-radius:1px;
+	top:76px;
+	left:3px;
+}
+
+.Module_Hall_R4{
+	position:absolute;
+	border-radius:1px;
+	top:76px;
+	left:12px;
+}
+
+.Module_Hall_R5{
+	position:absolute;
+	border-radius:1px;
+	top:76px;
+	left:33px;
+}
+
+.Module_Hall_R6{
+	position:absolute;
+	border-radius:1px;
+	top:76px;
+	left:42px;
+}
+.Moudle_Hall_LED{
+	
+	position:absolute;
+	height:6px;
+	width:4px;
+	background-color:OrangeRed;
+	border:1px solid #fff;
+	left:4.5px;
+	top:28px;
+}
+
+
+.Module_Hall_Reversed{
+	width:100px;
+	font-size:9px;
+	position:absolute;
+	left :-5px;
+	top:-20px;
+    vertical-align:middle;
+}
+[type="checkbox"]
+{
+    vertical-align:middle;
+}

@@ -1,0 +1,132 @@
+.Module_RGB
+{
+	position:absolute;
+	left : 440px;
+	top:285px;
+	width:100px;
+	height:60px;
+	background-color:green;
+	border-radius:5px;
+	
+	box-shadow: 1px 1px 0px #ccc,
+				2px 2px 0px #ccc;
+}
+.Module_RGB_Core_Out
+{
+	position:absolute;
+	left :60px;
+	top:10px;
+	width:34px;
+	height:34px;
+	background-color:#fff;
+	
+	box-shadow: 1px 1px 0px #ddd,
+				2px 2px 0px #ddd;
+}
+.Module_RGB_Core_Out_Isolate{
+	width:34px;
+	height:34px;
+	position:absolute;
+	isolation: isolate;
+}
+.Module_RGB_Core_R
+{
+	position:absolute;
+	left : 3px;
+	top:3px;
+	width:30px;
+	height:30px;
+	border-radius:50%;
+	background-color:rgba(255,0,0,1);
+	mix-blend-mode: screen;
+	/*transition: background-color 5ms ease;*/
+}
+
+.Module_RGB_Core_G
+{
+	position:absolute;
+	left : 4px;
+	top:4px;
+	width:30px;
+	height:30px;
+	border-radius:50%;
+	background-color:rgba(0,255,0,1);
+	mix-blend-mode: screen;
+	/*transition: background-color 5ms ease;*/
+	
+}
+.Module_RGB_Core_B
+{
+	position:absolute;
+	left : 2px;
+	top:4px;
+	width:30px;
+	height:30px;
+	border-radius:50%;
+	background-color:rgba(0,0,255,1);
+	mix-blend-mode:screen;
+	/*transition: background-color 5ms ease;*/
+	
+}
+.Module_RGB_Label
+{
+	position:absolute;
+	left : 7px;
+	top:5px;
+	width:50px;
+	height:60px;
+	font-size:12px;
+	color:white;
+	font-weight:bolder;
+}
+.Module_8x8_Label
+{
+	position:absolute;
+	left : 65px;
+	top:-20px;
+	color:gray;
+	font-size:13px;
+	width:100px;
+	
+}
+.Module_8x8_Box
+{
+	position:absolute;
+	left : 425px;
+	top:125px;
+	width:140px;
+	height:140px;
+}
+.Module_8x8
+{
+	position:absolute;
+	width:140px;
+	height:140px;
+	background-color:#333;
+	border-radius:5px;
+	
+box-shadow: 1px 1px 0px #ccc,
+			2px 2px 0px #ccc;
+}
+.Module_LED_Node_G{
+	margin-left:2px;
+	margin-top:2px;
+	width:15px;
+	height:15px;
+	background-color:gray;
+	display:inline-block;
+	border-radius:3px;
+	float:left;
+}
+
+.Module_LED_Node_R{
+	margin-left:2px;
+	margin-top:2px;
+	width:15px;
+	height:15px;
+	background-color:#ff1744;
+	display:inline-block;
+	border-radius:3px;
+	float:left;
+
+}

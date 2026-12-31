@@ -1,0 +1,48 @@
+.Module_N20_O
+{
+	position:absolute;
+	left : 80px;
+	top:55px;
+	width:100px;
+	height:100px;
+	animation-play-state:paused;
+}
+.Module_N20_I
+{
+	position:absolute;
+	width:100px;
+	height:100px;
+	background-image:url("../../images/wheel.svg");
+	animation-play-state:paused;
+	
+}
+.Module_N20_Dir{
+	left:37.65px;
+	top:38px;
+	position:absolute;
+	font-size:16px;
+	width:20px;
+	height:20px;
+	transform-origin: center;
+	transform: rotate(-90deg);
+	font-weight:bolder;
+	color:#fff;
+}
+@-webkit-keyframes rotatingCounterclockwise {
+    from{
+        -webkit-transform: rotate(360deg);
+    }
+    to{
+        -webkit-transform: rotate(0deg);
+    }
+}
+@-webkit-keyframes rotatingClockwise {
+    from{
+        -webkit-transform: rotate(0deg);
+    }
+    to{
+        -webkit-transform: rotate(360deg);
+    }
+}
+.rotating {
+}

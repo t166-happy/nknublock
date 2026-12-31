@@ -1,0 +1,307 @@
+.Module_DHT_Box{
+	
+	position:absolute;
+	left : 340px;
+	top:345px;
+	width:80px;
+	height:155px;
+	border-radius:5px;
+	transform-origin:center;
+			
+}
+.Module_DHT_MB{
+	
+	position:absolute;
+	left : 7px;
+	top:43px;
+	width:50px;
+	height:100px;
+	background-color:#04408b;
+	border-radius:3px;
+	
+	box-shadow: 1px 1px 0px#ccc,
+				2px 1px 0px #ccc;
+			
+}
+
+.Moudle_DHT_Hole_1
+{
+	position:absolute;
+	left : 18px;
+	top:18px;
+	width:10px;
+	height:10px;
+	background-color:#ddd;
+	border-radius:50%;
+	border:2px solid #fff;
+}
+.Moudle_DHT_Resistor{
+	height:10px;
+	width:4px;
+	background-color:silver;
+	border:1px solid #fff;
+	left:4.5px;
+}
+.Moudle_DHT_Resistor_Mid{
+	height:4px;
+	width:4px;
+	background-color:#cd853f;
+	background-color:#333;
+	margin-top:3px;
+}
+.Module_DHT_R1{
+	position:absolute;
+	border-radius:1px;
+	top:9px;
+	left:6px;
+}
+.Module_DHT_R2{
+	position:absolute;
+	border-radius:1px;
+	top:25px;
+	left:6px;
+}
+
+.Module_DHT_Label{
+    font-family: monospace;
+	font-size:9px;
+	transform:rotate(-90deg) scale(0.5);
+	width:100px;
+	position:absolute;
+	left :1px;
+	top:85px;
+	transform-origin:top left;
+}
+
+.Moudle_DHT_LED_Outter
+{
+	position:absolute;
+	left : 34px;
+	top:16px;
+	width:12px;
+	height:12px;
+	background-color:#800000;
+	border-radius:50%;
+	border:0.5px solid #fff;
+}
+
+.Moudle_DHT_LED_Inner
+{
+	
+	left : 1px;
+	top:1px;
+	position:absolute;
+	width:10px;
+	height:10px;
+	background-color:#FF4500;
+	border-radius:50%;
+}
+.Moudle_DHT_SQURT
+{
+	
+	position:absolute;
+	height:45px;
+	width:35px;
+	background-color:#75CEFF;
+	border:1px solid #888;
+	left:10px;
+	top:45px;
+	border-radius:2px;
+}
+.Module_DHT_WDrill
+{
+	background-color:#4682B4;
+	position:absolute;
+	height:2px;
+	width:7px;
+	left:0px;
+	top:15px;
+	border-top:1px solid #888;
+	border-right:1px solid #888;
+	border-bottom:1px solid #888;
+}
+
+.WDrill_L1{
+	left:0px;
+	top:16px;
+}
+
+.WDrill_L2{
+	left:0px;
+	top:23px;
+}
+.WDrill_L3{
+	left:0px;
+	top:37px;
+}
+
+
+
+.WDrill_R1{
+	border-left:1px solid #888;
+	border-right:none;
+	left:27px;
+	top:16px;
+}
+
+.WDrill_R2{
+	border-left:1px solid #888;
+	border-right:none;
+	left:27px;
+	top:23px;
+}
+.WDrill_R3{
+	border-left:1px solid #888;
+	border-right:none;
+	left:27px;
+	top:37px;
+}
+
+
+.WDrill_T1{
+	border-left:1px solid #888;
+	border-top:none;
+	left:9.5px;
+	top:-1px;
+	
+	height:6px;
+	width:2px;
+}
+
+.WDrill_T2{
+	border-left:1px solid #888;
+	border-top:none;
+	left:15.5px;
+	top:-1px;
+	height:6px;
+	width:2px;
+}
+.WDrill_T3{
+	border-left:1px solid #888;
+	border-top:none;
+	left:21.5px;
+	top:-1px;
+	height:6px;
+	width:2px;
+}
+
+.Module_DHT_SQURT_Drill
+{
+	background-color:#4682B4;
+	position:absolute;
+	height:2px;
+	width:2px;
+	top:37px;
+	border:1px solid #888;
+}
+.HDrill_1{
+	left:9.5px;
+	top:37px;
+}
+.HDrill_2{
+	left:15.5px;
+	top:37px;
+}
+.HDrill_3{
+	left:21.5px;
+	top:37px;
+}
+
+.HDrill_4{
+	left:9.5px;
+	top:30px;
+}
+.HDrill_5{
+	left:15.5px;
+	top:30px;
+}
+.HDrill_6{
+	left:21.5px;
+	top:30px;
+}
+
+.HDrill_7{
+	left:9.5px;
+	top:23px;
+}
+.HDrill_8{
+	left:15.5px;
+	top:23px;
+}
+.HDrill_9{
+	left:21.5px;
+	top:23px;
+}
+
+.HDrill_10{
+	left:9.5px;
+	top:16px;
+}
+.HDrill_11{
+	left:15.5px;
+	top:16px;
+}
+.HDrill_12{
+	left:21.5px;
+	top:16px;
+}
+
+.HDrill_13{
+	left:9.5px;
+	top:9px;
+}
+.HDrill_14{
+	left:15.5px;
+	top:9px;
+}
+.HDrill_15{
+	left:21.5px;
+	top:9px;
+}
+
+.Module_DHT_Temp{
+	
+	direction: rtl;
+	position:absolute;
+	left : 89px;
+	top:42px;
+	transform-origin: 0px 0px;
+	transform: rotate(90deg);
+}
+.Module_DHT_Humidity{
+	direction: rtl;
+	position:absolute;
+	left : -4px;
+	top:42px;
+	transform-origin: 0px 0px;
+	transform: rotate(90deg);
+}
+.Module_DHT_Humidity_Label{
+	
+	position:absolute;
+	left :-26px; 
+	top:23px;
+	font-size:9px;
+}
+.Module_DHT_Temp_Label{
+	position:absolute;
+	left :67px; 
+	top:23px;
+	font-size:9px;
+	width:40px;
+}
+
+.Module_DHT_Humidity_Label_Val{
+	
+	position:absolute;
+	left :-26px; 
+	top:152px;
+	font-size:9px;
+}
+.Module_DHT_Temp_Label_Val{
+	position:absolute;
+	left :67px; 
+	top:152px;
+	font-size:9px;
+	width:40px;
+}

@@ -1,0 +1,182 @@
+.Module_JoyStick_Box {
+	position:absolute;
+	left : 390px;
+	top:355px;
+	height:170px;
+	width:290px;
+}
+.Module_JoyStickY_Outer {
+	position:absolute;
+	left : 65px;
+	top:60px;
+	height:90px;
+	width:90px;
+	cursor:pointer;
+}
+
+.Module_JoyStickY_Outer_DisplayLayer {
+	
+	height:100%;
+	width:100%;
+	border-radius:50%;
+	border: 1px solid #333;
+	cursor:pointer;
+}
+
+.Module_JoyStickY_Inner {
+	position:absolute;
+	left : 90px;
+	top:85px;
+	height:40px;
+	width:40px;
+	border-radius:50%;
+	background-color:#555;
+	cursor:pointer;
+	border: 1px solid #444;
+	
+}
+
+.Module_JoyStickX
+{
+	position:absolute;
+	left : 30px;
+	top:50px;
+	width:160px;
+	height:2px;
+	background-color:gray;
+}
+.Module_JoyStickY
+{
+	position:absolute;
+	left : 47px;
+	top:30px;
+	width:2px;
+	height:130px;
+	background-color:gray;
+}
+
+.Module_JoyStickX_Point {
+	position:absolute;
+	left : 182px;
+	top:43px;
+	border-top: 8px solid transparent;
+	border-bottom: 8px solid transparent;
+	border-left: 16px solid gray;
+}
+.Module_JoyStickY_Point {
+	position:absolute;
+	left : 40px;
+	top:155px;
+	border-right: 8px solid transparent;
+	border-left: 8px solid transparent;
+	border-top: 16px solid gray;
+}
+
+.Module_JoyStickX_512
+{
+	position:absolute;
+	left : 108px;
+	top:43px;
+	border-right:2px solid gray;
+	height:12px;
+	width:1px;
+}
+.Module_JoyStickY_512
+{
+	position:absolute;
+	left : 41px;
+	top:103px;
+	border-top:2px solid gray;
+	height:1px;
+	width:12px;
+}
+
+.Module_JoyStickX_1024
+{
+	position:absolute;
+	left : 153px;
+	top:43px;
+	border-right:2px solid gray;
+	height:12px;
+	width:1px;
+}
+.Module_JoyStickY_1024
+{
+	position:absolute;
+	left : 41px;
+	top:148px;
+	border-top:2px solid gray;
+	height:1px;
+	width:12px;
+}
+
+
+.Module_JoyStickX_512_Label
+{
+	position:absolute;
+	left : 100px;
+	top:25px;
+	height:15px;
+	width:1px;
+	font-size:12px;
+}
+.Module_JoyStickX_1024_Label
+{
+	position:absolute;
+	left : 142px;
+	top:25px;
+	height:15px;
+	width:1px;
+	font-size:12px;
+}
+.Module_JoyStickY_512_Label
+{
+	position:absolute;
+	left : 13px;
+	top:95px;
+	height:1px;
+	width:15px;
+	font-size:12px;
+}
+
+.Module_JoyStickY_1024_Label
+{
+	position:absolute;
+	left : 8px;
+	top:140px;
+	height:1px;
+	width:15px;
+	font-size:12px;
+}
+
+.Module_JoyStick_LabelY
+{
+	position:absolute;
+	left : 44px;
+	top:6px;
+	font-size:14px;
+}
+
+.Module_JoyStick_LabelX
+{
+	position:absolute;
+	left : 201px;
+	top:38px;
+	font-size:16px;
+}
+
+.Module_JoyStick_Label0
+{
+	position:absolute;
+	left : 38px;
+	top:33px;
+	font-size:12px;
+}
+
+.Module_JoyStick_Note
+{
+	position:absolute;
+	left : 155px;
+	top:140px;
+	font-size:12px;
+}

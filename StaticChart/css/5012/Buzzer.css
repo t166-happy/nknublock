@@ -1,0 +1,56 @@
+.Module_Buzzer_Box{
+	
+	position:absolute;
+	left : 440px;
+	top:48px;
+	width:155px;
+	height:80px;
+	border-radius:5px;
+	transform:rotate(-90deg);
+	transform-origin:center;
+			
+}
+.Module_Buzzer_MB{
+	
+	position:absolute;
+	left : 7px;
+	top:15px;
+	width:140px;
+	height:50px;
+	background-color:#04408b;
+	border-radius:5px;
+	
+	box-shadow: -1px 1px 0px#ccc,
+				-2px 2px 0px #ccc;
+			
+}
+.Module_Buzzer_Outer{
+	
+	position:absolute;
+	left : 90px;
+	top:5px;
+	width:40px;
+	height:40px;
+	background-color:#222;
+	border-radius:50%;
+			
+}
+.Module_Buzzer_Inner{
+	
+	position:absolute;
+	left : 105px;
+	top:20px;
+	width:10px;
+	height:10px;
+	background-color:#eee;
+	border-radius:50%;
+			
+}
+.Module_Buzzer_Label{
+	
+	position:absolute;
+	left : 13px;
+	top:10px;
+	color:white;
+	font-size:12px;
+}

@@ -1,0 +1,106 @@
+.Module_OLED
+{
+	font-size:9px;
+	position:absolute;
+	left : 520px;
+	top:255px;
+	width:120px;
+	width: 23.4ch;
+	height:96px;
+	background-color:#04408b;
+	border-radius:3px;
+	font-family:monospace;
+	box-shadow: 1px 1px 0px #ccc;
+}
+.Module_OLED_Screen_Back{
+	position:absolute;
+	left : 1.1ch;
+	top:2ch;
+	width:106px;
+	height:63px;
+	background-color:rgba(0,0,0,0.7);
+	border-radius:2px;
+	font-size:9px;
+	font-family:monospace;
+	width: 19.8ch;
+	height:9.5ch;
+	padding: 2px 4px 6px 4px;
+	border-top:1px solid #fff;
+	border-left:1px solid #fff;
+	border-right:1px solid #fff;
+	border-bottom:1px solid #fff;
+	
+	
+}
+.Module_OLED_Screen_Lines{
+	position:absolute;
+	background-color:rgba(0,0,0,0.95);
+	border-radius:0px 0px 3px 3px;
+	font-size:9px;
+	font-family:monospace;
+	width:48px;
+	height:8px;
+	left : 8.5ch;
+	top:85px;
+	
+}
+.Module_OLED_Screen{
+	position:absolute;
+	width:106px;
+	height:63px;
+	background-color:rgba(0,0,150,0.8);
+	border-radius:2px;
+	font-size:9px;
+	font-family:monospace;
+	width: 22ch;
+	height:9ch;
+	text-align:center;
+	padding:3px;
+	transform:scale(0.9);
+	left:-1ch;
+	top:-0.5ch;
+}
+.Module_OLED_Screen_Pre{
+	padding:0px;
+	margin:0px;
+	text-align:left;
+	left:0px;
+	top:0px;
+	font-family:monospace;
+}
+.Module_OLED_TL{
+	position:absolute;
+	border-radius:50px;
+	height:7px;
+	width:7px;
+	background-color:#fff;
+	left:3px;
+	top:3px;
+}
+.Module_OLED_TR{
+	position:absolute;
+	border-radius:50px;
+	height:7px;
+	width:7px;
+	background-color:#fff;
+	left:137px;
+	top:3px;
+}
+.Module_OLED_BR{
+	position:absolute;
+	border-radius:50px;
+	height:7px;
+	width:7px;
+	background-color:#fff;
+	left:137px;
+	top:87px;
+}
+.Module_OLED_BL{
+	position:absolute;
+	border-radius:50px;
+	height:7px;
+	width:7px;
+	background-color:#fff;
+	left:3px;
+	top:87px;
+}

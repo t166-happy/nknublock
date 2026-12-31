@@ -1,0 +1,89 @@
+body
+{
+	padding:10px;
+	background-color:#fafafa;
+}
+th
+{
+	width:16%;
+	border-right:1px solid white;
+}
+th:last-child
+
+{
+	border:none;
+}
+td
+{
+	width:16%;
+	border-right:1px solid #36304a;
+}
+td:last-child
+{
+	border:none;
+}
+table
+{
+	border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px 10px 0px 0px;
+    overflow: hidden;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+	text-align:center;
+}
+thead
+{
+	height: 60px;
+    background: #36304a;
+	color:white;
+}
+tr
+{
+	
+	border-left:1px solid #333;
+	border-right:1px solid #333;
+	border-bottom:1px solid #333;
+}
+.RowHightLight
+{
+	background-color:#eee;
+}
+.Action
+{
+	padding:10px;
+}
+.BuzzerImg
+{
+	vertical-align: top;
+	background-image:url('images/Buzzer.png');
+	background-size:100%;
+	background-repeat:no-repeat;
+	width:320px;
+	height:33px;
+	display:inline-block;
+}
+.ServoImg
+{
+	vertical-align: top;
+	background-image:url('images/Servo.png');
+	background-size:100%;
+	background-repeat:no-repeat;
+	width:230px;
+	height:33px;
+	display:inline-block;
+}
+.EachLine
+{
+	line-height:33px;
+	padding-top:5px;
+	font-size:14px;
+}
+.TextSeg
+{
+	height:100%;
+	line-height:33px;
+	vertical-align: top;
+	display:inline-block;
+}

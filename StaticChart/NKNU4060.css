@@ -1,0 +1,175 @@
+﻿body {
+    padding:0px;
+    margin:0px;
+}
+body * {
+	
+    font-family: "Microsoft JhengHei" , "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.DebugTools{
+	height:30px;
+	padding-top:15px;
+	padding-left:20px;
+	
+	padding:auto;
+	margin:auto;
+	width:700px;
+}
+.MainBox{
+	overflow:hidden;
+	padding:auto;
+	margin:auto;
+	width:700px;
+	height:570px;
+	border-radius:20px;
+	border:1.5px solid #aaa;
+	margin-top:5px;
+	box-shadow: 1px 1px 0px #ccc,
+				2px 2px 0px #ccc,
+				3px 3px 0px #ccc;
+	background-color: rgba(0,0,0,0.03);
+
+	position:relative;
+}
+.Devices{
+	position:absolute;
+	height:100%;
+	width:100%;
+}
+.InfoOverlay{
+	position:absolute;
+	height:100%;
+	width:100%;
+}
+.Info{
+	position:absolute;
+	color: rgba(0,0,0,0.4);
+	width:auto;
+	display: inline-block;
+	font-family:Times;
+	font-weight:900;
+}
+.B_Title{
+	font-size:1.8em;
+	top:525px;
+	left:250px;
+}
+.Num7{
+	top:20px;
+	left:250px;
+	font-size:1.4em;
+	font-family:微軟正黑體;
+}
+.Servo{
+	top:50px;
+	left:250px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+
+.Num6{
+	top:125px;
+	left:250px;
+	font-size:1.4em;
+	font-family:微軟正黑體;
+}
+.US{
+	top:155px;
+	left:250px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+
+
+
+.Num1{
+	top:240px;
+	left:250px;
+	font-size:1.3em;
+	font-family:微軟正黑體;
+}
+.Arduino{
+	top:270px;
+	left:250px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+.MB{
+	top:300px;
+	left:250px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+
+
+.Num8{
+	top:415px;
+	left:250px;
+	font-size:1.4em;
+	font-family:微軟正黑體;
+}
+.N20Driver{
+	top:445px;
+	left:250px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+.N20{
+	top:500px;
+	left:250px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+
+
+.Num2{
+	top:30px;
+	left:620px;
+	font-size:1.3em;
+	font-family:微軟正黑體;
+}
+.Buzzer{
+	top:60px;
+	left:620px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+
+.Num4{
+	top:140px;
+	left:620px;
+	font-size:1.3em;
+	font-family:微軟正黑體;
+}
+.LED{
+	top:180px;
+	left:620px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+
+.Num3{
+	top:290px;
+	left:620px;
+	font-size:1.3em;
+	font-family:微軟正黑體;
+}
+.RGB{
+	top:320px;
+	left:620px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}
+
+.Num5{
+	top:420px;
+	left:620px;
+	font-size:1.3em;
+	font-family:微軟正黑體;
+}
+.Sticker{
+	top:450px;
+	left:620px;
+	font-size:1em;
+	font-family:微軟正黑體;
+}

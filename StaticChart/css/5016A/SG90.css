@@ -1,0 +1,52 @@
+
+.Module_SG90_Box{
+	position:absolute;
+	left : 55px;
+	top:-3px;
+	width:190px;
+	height:95px;
+	border-bottom:2px solid #fff;
+}
+.Module_SG90_180{
+
+	position:absolute;
+	left : 0px;
+	top:75px;
+
+}.Module_SG90_0{
+
+	position:absolute;
+	left : 175px;
+	top:75px;
+
+}
+.Module_SG90{
+
+	position:absolute;
+	left :88px;
+	top:20px;
+	background-color:#04408b;
+	color:white;
+	height:75px;
+	width:11px;
+	font-size:14px;
+	padding:1px;
+	border-radius:3px 3px 0px 0px;
+	transform-origin:8px 75px;
+	transform: rotate(0deg);
+	/*transition-duration: 3.8s;*/
+    transition-property: transform;
+	border:1px solid #fff;
+
+}
+.Module_SG90_Axis{
+
+	position:absolute;
+	left : 86px;
+	top:86px;
+	background-color:#eee;
+	height:19px;
+	width:19px;
+
+	border-radius:50%;
+}
